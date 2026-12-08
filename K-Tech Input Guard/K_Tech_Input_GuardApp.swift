@@ -15,11 +15,13 @@ struct K_Tech_Input_GuardApp: App {
 
         Window(L10n.t("help.window_title"), id: "help") {
             HelpView()
+                .environmentObject(settings)
         }
         .defaultSize(width: 440, height: 320)
 
         Window(L10n.t("about.window_title"), id: "about") {
             AboutView()
+                .environmentObject(settings)
         }
         .defaultSize(width: 360, height: 260)
     }
@@ -29,17 +31,8 @@ private struct MenuBarLabel: View {
     let isLocked: Bool
 
     var body: some View {
-        HStack(spacing: 4) {
-            Image("MenuBarIcon")
-                .resizable()
-                .frame(width: 18, height: 18)
-                .cornerRadius(4)
-            if isLocked {
-                Image(systemName: "lock.fill")
-                    .font(.system(size: 10))
-            }
-        }
-        .accessibilityLabel("K-Tech Input Guard")
+        Image(systemName: isLocked ? "lock.fill" : "keyboard")
+            .accessibilityLabel(L10n.t("accessibility.menu_label"))
     }
 }
 
@@ -73,6 +66,11 @@ private struct MenuBarRoot: View {
                 openWindow(id: "help")
             }
 
+            Picker(L10n.t("menu.language"), selection: $settings.language) {
+                Text("日本語").tag("ja")
+                Text("English").tag("en")
+            }
+
             Toggle(L10n.t("menu.login_item"), isOn: $settings.launchAtLogin)
 
             Button(L10n.t("menu.check_updates")) {
@@ -96,6 +94,7 @@ private struct MenuBarRoot: View {
                 NSApplication.shared.terminate(nil)
             }
         }
+        .id(settings.language)
         .onAppear {
             if settings.launchAtLogin != LoginItemService.isEnabled() {
                 try? LoginItemService.setEnabled(settings.launchAtLogin)
@@ -110,8 +109,8 @@ private struct MenuBarRoot: View {
         case .updateAvailable(let result):
             alert.messageText = L10n.t("update.title")
             alert.informativeText = L10n.t("update.message", result.latestTag)
-            alert.addButton(withTitle: "OK")
-            alert.addButton(withTitle: "Cancel")
+            alert.addButton(withTitle: L10n.t("update.open"))
+            alert.addButton(withTitle: L10n.t("update.cancel"))
             if alert.runModal() == .alertFirstButtonReturn {
                 NSWorkspace.shared.open(result.url)
             }

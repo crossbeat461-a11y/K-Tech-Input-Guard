@@ -1,15 +1,19 @@
 import SwiftUI
 
 struct HelpView: View {
+    @EnvironmentObject private var settings: AppSettings
+
     var body: some View {
-        VStack(alignment: .leading, spacing: 16) {
-            Text(L10n.t("help.body"))
-                .font(.body)
-                .lineSpacing(4)
-                .frame(maxWidth: .infinity, alignment: .leading)
-            Spacer(minLength: 0)
+        NavigationStack {
+            ScrollView {
+                Text(L10n.t("help.body"))
+                    .font(.body)
+                    .lineSpacing(4)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .padding(20)
+            }
+            .navigationTitle(L10n.t("help.window_title"))
         }
-        .padding(20)
-        .frame(minWidth: 420, minHeight: 280)
+        .id(settings.language)
     }
 }

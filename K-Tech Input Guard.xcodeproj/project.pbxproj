@@ -9,11 +9,13 @@
 /* Begin PBXBuildFile section */
 		1DC83D0C236A4E2C70FF3F19 /* K_Tech_Input_GuardApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = B52359142E98C25D4B86CC58 /* K_Tech_Input_GuardApp.swift */; };
 		232081D3C2AA160EE88441A9 /* AppMetadata.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8C2308BF81C5096CAF8696AB /* AppMetadata.swift */; };
+		40BF3BA35BCB88582B77F11E /* Localizable.strings in Resources */ = {isa = PBXBuildFile; fileRef = AB504738C1AF966D1B7694AC /* Localizable.strings */; };
 		4E6C34BD3DD9B1FEFACFDB91 /* InputLockService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 76CC9647EB26FBECF1874585 /* InputLockService.swift */; };
 		8395095FE10A8669D775EB64 /* AppSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 62770CC2336E8AF9078E8891 /* AppSettings.swift */; };
 		8509F75D5F30B75C1829680A /* AboutView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3254D566D796BF003BB67643 /* AboutView.swift */; };
 		8E517A8021C0D9DDE066D722 /* LockOverlayController.swift in Sources */ = {isa = PBXBuildFile; fileRef = FCCE293EBB36DBD999B96536 /* LockOverlayController.swift */; };
 		9B7F8ECA72A635DDFEE29CAF /* UpdateChecker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 91409310378702F11BD8F4A9 /* UpdateChecker.swift */; };
+		A341E96E15450D54C2FBE4C8 /* InfoPlist.strings in Resources */ = {isa = PBXBuildFile; fileRef = FEE051F2981C13023AEF6B01 /* InfoPlist.strings */; };
 		A51E9289679C5CD4E9C991C0 /* HelpView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 62F634F2575FEEAF8D75D889 /* HelpView.swift */; };
 		B8284D95FB477D0A43868D86 /* LoginItemService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 624811ABC071E9DE32C715F6 /* LoginItemService.swift */; };
 		BE403F1E44DF7B88EFD8939B /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 67F006CAB40CDF1C2143DA19 /* Assets.xcassets */; };
@@ -21,18 +23,22 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
+		20797CB17D6963A7CD2883C8 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/Localizable.strings; sourceTree = "<group>"; };
 		3254D566D796BF003BB67643 /* AboutView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AboutView.swift; sourceTree = "<group>"; };
+		3BEBDB0280B965226709B8C8 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/InfoPlist.strings; sourceTree = "<group>"; };
 		624811ABC071E9DE32C715F6 /* LoginItemService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LoginItemService.swift; sourceTree = "<group>"; };
 		62770CC2336E8AF9078E8891 /* AppSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppSettings.swift; sourceTree = "<group>"; };
 		62F634F2575FEEAF8D75D889 /* HelpView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HelpView.swift; sourceTree = "<group>"; };
 		67F006CAB40CDF1C2143DA19 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		76CC9647EB26FBECF1874585 /* InputLockService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InputLockService.swift; sourceTree = "<group>"; };
+		7F889B6C2AD8FCA2273BD26D /* ja */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ja; path = ja.lproj/Localizable.strings; sourceTree = "<group>"; };
 		8C2308BF81C5096CAF8696AB /* AppMetadata.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppMetadata.swift; sourceTree = "<group>"; };
 		91409310378702F11BD8F4A9 /* UpdateChecker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UpdateChecker.swift; sourceTree = "<group>"; };
 		934854FD7B1C54A8D8D5A4E6 /* K-Tech Input Guard.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "K-Tech Input Guard.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 		A8E51D91B037FB8257AEB141 /* K-Tech Input Guard.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = "K-Tech Input Guard.entitlements"; sourceTree = "<group>"; };
 		B20D039D5AD38720860A8E19 /* L10n.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = L10n.swift; sourceTree = "<group>"; };
 		B52359142E98C25D4B86CC58 /* K_Tech_Input_GuardApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = K_Tech_Input_GuardApp.swift; sourceTree = "<group>"; };
+		EF5DAF916A98066D478DEF48 /* ja */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ja; path = ja.lproj/InfoPlist.strings; sourceTree = "<group>"; };
 		FCCE293EBB36DBD999B96536 /* LockOverlayController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LockOverlayController.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
@@ -71,6 +77,8 @@
 				67F006CAB40CDF1C2143DA19 /* Assets.xcassets */,
 				B52359142E98C25D4B86CC58 /* K_Tech_Input_GuardApp.swift */,
 				A8E51D91B037FB8257AEB141 /* K-Tech Input Guard.entitlements */,
+				FEE051F2981C13023AEF6B01 /* InfoPlist.strings */,
+				AB504738C1AF966D1B7694AC /* Localizable.strings */,
 				AC69CEFE94C3831A51AB97E8 /* Models */,
 				063ED943D7EA53CFF214FD95 /* Services */,
 				7A7AB73FF959785B34AF6E35 /* Views */,
@@ -129,11 +137,12 @@
 				};
 			};
 			buildConfigurationList = B5EABA6F16F9FDACB3BAE1C7 /* Build configuration list for PBXProject "K-Tech Input Guard" */;
-			developmentRegion = en;
+			developmentRegion = ja;
 			hasScannedForEncodings = 0;
 			knownRegions = (
 				Base,
 				en,
+				ja,
 			);
 			mainGroup = 62FD5FD41F50F4203066A8DF;
 			minimizedProjectReferenceProxies = 1;
@@ -153,6 +162,8 @@
 			buildActionMask = 2147483647;
 			files = (
 				BE403F1E44DF7B88EFD8939B /* Assets.xcassets in Resources */,
+				A341E96E15450D54C2FBE4C8 /* InfoPlist.strings in Resources */,
+				40BF3BA35BCB88582B77F11E /* Localizable.strings in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -178,6 +189,27 @@
 		};
 /* End PBXSourcesBuildPhase section */
 
+/* Begin PBXVariantGroup section */
+		AB504738C1AF966D1B7694AC /* Localizable.strings */ = {
+			isa = PBXVariantGroup;
+			children = (
+				20797CB17D6963A7CD2883C8 /* en */,
+				7F889B6C2AD8FCA2273BD26D /* ja */,
+			);
+			name = Localizable.strings;
+			sourceTree = "<group>";
+		};
+		FEE051F2981C13023AEF6B01 /* InfoPlist.strings */ = {
+			isa = PBXVariantGroup;
+			children = (
+				3BEBDB0280B965226709B8C8 /* en */,
+				EF5DAF916A98066D478DEF48 /* ja */,
+			);
+			name = InfoPlist.strings;
+			sourceTree = "<group>";
+		};
+/* End PBXVariantGroup section */
+
 /* Begin XCBuildConfiguration section */
 		1366472923F0B450C4DD4E3D /* Debug */ = {
 			isa = XCBuildConfiguration;
@@ -189,11 +221,12 @@
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_CFBundleDisplayName = "K-Tech Input Guard";
 				INFOPLIST_KEY_LSUIElement = YES;
-				INFOPLIST_KEY_NSAccessibilityUsageDescription = "キーボードとトラックパッドを掃除用に一時停止するために必要です。";
+				INFOPLIST_KEY_NSAccessibilityUsageDescription = "Required to pause keyboard and trackpad input while you clean.";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/../Frameworks",
 				);
+				LOCALIZATION_PREFERS_STRING_CATALOGS = NO;
 				PRODUCT_BUNDLE_IDENTIFIER = com.ktech.inputguard;
 				PRODUCT_NAME = "K-Tech Input Guard";
 				SDKROOT = macosx;
@@ -234,7 +267,7 @@
 				CLANG_WARN_UNREACHABLE_CODE = YES;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 3;
 				DEBUG_INFORMATION_FORMAT = dwarf;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				ENABLE_TESTABILITY = YES;
@@ -253,7 +286,7 @@
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				MACOSX_DEPLOYMENT_TARGET = 14.0;
-				MARKETING_VERSION = 1.0.0;
+				MARKETING_VERSION = 1.0.2;
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
 				ONLY_ACTIVE_ARCH = YES;
@@ -275,11 +308,12 @@
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_CFBundleDisplayName = "K-Tech Input Guard";
 				INFOPLIST_KEY_LSUIElement = YES;
-				INFOPLIST_KEY_NSAccessibilityUsageDescription = "キーボードとトラックパッドを掃除用に一時停止するために必要です。";
+				INFOPLIST_KEY_NSAccessibilityUsageDescription = "Required to pause keyboard and trackpad input while you clean.";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/../Frameworks",
 				);
+				LOCALIZATION_PREFERS_STRING_CATALOGS = NO;
 				PRODUCT_BUNDLE_IDENTIFIER = com.ktech.inputguard;
 				PRODUCT_NAME = "K-Tech Input Guard";
 				SDKROOT = macosx;
@@ -320,7 +354,7 @@
 				CLANG_WARN_UNREACHABLE_CODE = YES;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 3;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				ENABLE_NS_ASSERTIONS = NO;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
@@ -333,7 +367,7 @@
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				MACOSX_DEPLOYMENT_TARGET = 14.0;
-				MARKETING_VERSION = 1.0.0;
+				MARKETING_VERSION = 1.0.2;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
 				PRODUCT_NAME = "$(TARGET_NAME)";

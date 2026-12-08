@@ -4,11 +4,12 @@
 
 ## 機能
 
-- **ロック** — メニューから「キーボードとトラックパッドをロック（掃除用）」
-- **解除** — **左 Control + 右 Command** を約0.5秒同時押し、またはメニューから解除
+- **ロック** — メニューからキーボードとトラックパッドを止める。ロック中は、各ディスプレイに解除のしかたが出る
+- **解除** — **左 Control + 右 Command** を約0.5秒同時押し、またはメニューから解除。解除したあとは「解除されました」と OK
+- **日本語と英語** — メニューで切り替え。最初の起動は Mac の言語に従う
 - **ログイン時に起動** — 蓋を開いたあともメニューからすぐロック可能（既定 ON）
 - **更新を確認** — GitHub Releases とバージョンを比較して案内
-- アイコンは K-Tech Lab の **{K+}** マーク（`k-techlab-child/assets/brand/icon-512.png` と同系）
+- メニューバーはキーボードのアイコン。About は K-Tech Lab の **{K+}** マーク
 
 ## 注意
 
@@ -31,10 +32,11 @@ chmod +x scripts/build-dmg.sh
 ./scripts/build-dmg.sh
 ```
 
-→ `dist/K-Tech-Input-Guard-1.0.0.dmg`
+→ `dist/K-Tech-Input-Guard-1.0.2.dmg`
 
 ## リンク
 
+- 紹介: https://k-techlab.com/k-tech-input-guard/
 - Homepage: https://k-techlab.com/
 - Issues: https://github.com/crossbeat461-a11y/K-Tech-Input-Guard/issues
 

@@ -4,10 +4,11 @@ options:
   deploymentTarget:
     macOS: "14.0"
   createIntermediateGroups: true
+  developmentLanguage: ja
 settings:
   base:
-    MARKETING_VERSION: "1.0.0"
-    CURRENT_PROJECT_VERSION: "1"
+    MARKETING_VERSION: "1.0.2"
+    CURRENT_PROJECT_VERSION: "3"
     SWIFT_VERSION: "5.0"
     MACOSX_DEPLOYMENT_TARGET: "14.0"
 targets:
@@ -22,7 +23,8 @@ targets:
         PRODUCT_NAME: K-Tech Input Guard
         INFOPLIST_KEY_LSUIElement: YES
         INFOPLIST_KEY_CFBundleDisplayName: K-Tech Input Guard
-        INFOPLIST_KEY_NSAccessibilityUsageDescription: "キーボードとトラックパッドを掃除用に一時停止するために必要です。"
+        INFOPLIST_KEY_NSAccessibilityUsageDescription: "Required to pause keyboard and trackpad input while you clean."
+        LOCALIZATION_PREFERS_STRING_CATALOGS: NO
         GENERATE_INFOPLIST_FILE: YES
         CODE_SIGN_ENTITLEMENTS: K-Tech Input Guard/K-Tech Input Guard.entitlements
         ENABLE_HARDENED_RUNTIME: YES

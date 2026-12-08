@@ -13,8 +13,13 @@ final class AppSettings: ObservableObject {
 
     @Published var language: String {
         didSet {
+            guard language == "ja" || language == "en" else {
+                language = oldValue
+                return
+            }
             UserDefaults.standard.set(language, forKey: Keys.language)
             L10n.language = language
+            LockOverlayController.shared.refreshIfVisible()
         }
     }
 
@@ -26,7 +31,12 @@ final class AppSettings: ObservableObject {
     private init() {
         let defaults = UserDefaults.standard
         launchAtLogin = defaults.object(forKey: Keys.launchAtLogin) as? Bool ?? true
-        language = defaults.string(forKey: Keys.language) ?? (Locale.preferredLanguages.first?.hasPrefix("ja") == true ? "ja" : "en")
+        if let saved = defaults.string(forKey: Keys.language), saved == "ja" || saved == "en" {
+            language = saved
+        } else {
+            let prefersJa = Locale.preferredLanguages.first?.hasPrefix("ja") == true
+            language = prefersJa ? "ja" : "en"
+        }
         L10n.language = language
     }
 }

@@ -8,6 +8,8 @@ final class InputLockService: ObservableObject {
 
     private static let leftControlKeyCode: CGKeyCode = 59
     private static let rightCommandKeyCode: CGKeyCode = 54
+    private static let deviceLeftControlMask: UInt64 = 0x0000_0001
+    private static let deviceRightCommandMask: UInt64 = 0x0000_0010
     private static let unlockHold: TimeInterval = 0.5
 
     @Published private(set) var isLocked = false
@@ -46,13 +48,13 @@ final class InputLockService: ObservableObject {
             guard installTap() else { return false }
             isLocked = true
             resetUnlockState()
-            LockOverlayController.shared.show()
+            LockOverlayController.shared.showLocked()
             return true
         }
         isLocked = false
         resetUnlockState()
-        LockOverlayController.shared.hide()
         tearDownTap()
+        LockOverlayController.shared.showUnlocked()
         return true
     }
 
@@ -60,8 +62,8 @@ final class InputLockService: ObservableObject {
     private func unlockFromHotkey() {
         isLocked = false
         resetUnlockState()
-        LockOverlayController.shared.hide()
         tearDownTap()
+        LockOverlayController.shared.showUnlocked()
     }
 
     private func resetUnlockState() {
@@ -151,8 +153,10 @@ final class InputLockService: ObservableObject {
 
         if type == .keyDown || type == .keyUp || type == .flagsChanged {
             let code = CGKeyCode(event.getIntegerValueField(.keyboardEventKeycode))
-            updateModifierState(type: type, keyCode: code)
-            evaluateUnlockChord()
+            if type == .flagsChanged {
+                updateModifierState(event: event)
+                evaluateUnlockChord()
+            }
             if isUnlockKeyCode(code) {
                 return Unmanaged.passUnretained(event)
             }
@@ -166,15 +170,11 @@ final class InputLockService: ObservableObject {
         code == Self.leftControlKeyCode || code == Self.rightCommandKeyCode
     }
 
-    private func updateModifierState(type: CGEventType, keyCode: CGKeyCode) {
-        if keyCode == Self.leftControlKeyCode {
-            if type == .keyDown { leftControlDown = true }
-            if type == .keyUp { leftControlDown = false }
-        }
-        if keyCode == Self.rightCommandKeyCode {
-            if type == .keyDown { rightCommandDown = true }
-            if type == .keyUp { rightCommandDown = false }
-        }
+    /// 修飾キーは keyDown / keyUp ではなく flagsChanged で届く。左右の区別はデバイス依存フラグで行う。
+    private func updateModifierState(event: CGEvent) {
+        let flags = event.flags.rawValue
+        leftControlDown = flags & Self.deviceLeftControlMask != 0
+        rightCommandDown = flags & Self.deviceRightCommandMask != 0
     }
 
     private func evaluateUnlockChord() {
@@ -182,7 +182,7 @@ final class InputLockService: ObservableObject {
             if unlockHoldStart == nil {
                 unlockHoldStart = Date()
                 unlockTimer?.invalidate()
-                unlockTimer = Timer.scheduledTimer(withTimeInterval: Self.unlockHold, repeats: false) { [weak self] _ in
+                let timer = Timer(timeInterval: Self.unlockHold, repeats: false) { [weak self] _ in
                     guard let self else { return }
                     Task { @MainActor in
                         if self.isLocked, self.leftControlDown, self.rightCommandDown {
@@ -190,6 +190,8 @@ final class InputLockService: ObservableObject {
                         }
                     }
                 }
+                RunLoop.main.add(timer, forMode: .common)
+                unlockTimer = timer
             }
         } else {
             unlockHoldStart = nil
